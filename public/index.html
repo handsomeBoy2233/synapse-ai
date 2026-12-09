@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed Moncu</title>
+  <meta
+    name="description"
+    content="Drag or tap five dishes to feed Moncu live with cat lovers around the world."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Feed Moncu" />
+  <meta
+    property="og:description"
+    content="Drag or tap five dishes to see which one Moncu actually likes."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Feed Moncu" />
+  <meta
+    name="twitter:description"
+    content="Feed Moncu live and send a postcard to a friend."
+  />
+
+  <!-- Soft Rounded Storybook Fonts matching Feed Moncu's pastel art -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css?v=10" />
+</head>
+<body>
+  <div class="app-viewport">
+    <!-- Left / Main Full-Height Interactive Pastel Dining Stage -->
+    <main class="stage-pane" aria-label="Feed Moncu">
+      <!-- Minimal Top Bar: Brand + Live Global Count + Your Count -->
+      <header class="stage-topbar">
+        <div class="brand-chip">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 class="brand-name">Feed Moncu</h1>
+        </div>
+
+        <div class="counters-cluster">
+          <div class="stat-pill stat-pill-global" title="Total dishes served worldwide">
+            <span class="stat-num" id="global-feeds-total">0</span>
+            <span class="stat-unit">fed</span>
+          </div>
+
+          <div class="stat-pill stat-pill-you" title="Dishes you served">
+            <span class="stat-unit">You</span>
+            <span class="stat-num" id="personal-feeds">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Centered Responsive Rive Canvas -->
+      <div class="stage-center" id="cat-mat">
+        <div class="rive-stage-frame" id="cat-figure"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+        <!-- Cozy Full-Belly Rest Cooldown Pill (Triggered at 200 feeds/min) -->
+        <div class="rest-toast" id="rest-toast" role="status" aria-live="polite" hidden>
+          <span class="rest-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+            </svg>
+          </span>
+          <span class="rest-text" id="rest-text">I’m too full, let me rest a bit~</span>
+          <button type="button" class="rest-card-btn" id="rest-postcard-btn">Postcard</button>
+        </div>
+      </div>
+
+      <!-- Compact Pastel Bottom Dock: 5 Illustrated Pastel Dishes + Random + Postcard -->
+      <div class="stage-dock">
+        <div class="dish-bar" role="group" aria-label="Tap a dish to feed Moncu">
+          <!-- 1. Fish (Matching Moncu's pastel pink fish) -->
+          <button type="button" class="dish-btn is-active" data-dish="fish">
+            <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M20.2 14L25.2 9.4C25.8 8.9 26.5 9.3 26.5 10.1V17.9C26.5 18.7 25.8 19.1 25.2 18.6L20.2 14Z" fill="#FF8AB3" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M2.8 14C5.4 8.6 14.2 7.2 21 14C14.2 20.8 5.4 19.4 2.8 14Z" fill="#FFA8C7" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M12.2 10.5C13.2 12.6 13.2 15.4 12.2 17.5M15.6 11.1C16.4 12.9 16.4 15.1 15.6 16.9" stroke="#F06292" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="7.4" cy="13.2" r="1.4" fill="#57457D" />
+            </svg>
+            <span>Fish</span>
+          </button>
+
+          <!-- 2. Wet Tin (Pink cat tin + lifted lid + golden tuna inside) -->
+          <button type="button" class="dish-btn" data-dish="wetfood">
+            <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M18 9.2L22.6 4.4C23.5 3.6 25 4.4 24.4 5.6L22.2 10.4" fill="#B9AEF7" stroke="#57457D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5.2 11.2V20C5.2 22.1 9.1 23.6 14 23.6C18.9 23.6 22.8 22.1 22.8 20V11.2H5.2Z" fill="#FFA3C2" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="14" cy="11.2" rx="8.8" ry="3.3" fill="#FFD970" stroke="#57457D" stroke-width="1.6" />
+              <path d="M10.4 17.5C11.9 15.9 14.9 15.9 16.4 17.5L18.1 16.2V18.8L16.4 17.5C14.9 19.1 11.9 19.1 10.4 17.5Z" fill="#FFF2F7" />
+            </svg>
+            <span>Wet Tin</span>
+          </button>
+
+          <!-- 3. Kibble (Purple bowl heaped with golden kibble) -->
+          <button type="button" class="dish-btn" data-dish="dryfood">
+            <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="10.2" cy="12.2" r="2.7" fill="#F9BE57" stroke="#57457D" stroke-width="1.4" />
+              <circle cx="14.2" cy="10.4" r="2.9" fill="#FFD678" stroke="#57457D" stroke-width="1.4" />
+              <circle cx="18.1" cy="12.3" r="2.6" fill="#F5AD42" stroke="#57457D" stroke-width="1.4" />
+              <circle cx="12.3" cy="13.5" r="2.5" fill="#F6B249" stroke="#57457D" stroke-width="1.3" />
+              <circle cx="16.2" cy="13.6" r="2.5" fill="#FFD270" stroke="#57457D" stroke-width="1.3" />
+              <path d="M4.2 14.2H23.8L21.5 22.2C21.2 23 20.4 23.5 19.5 23.5H8.5C7.6 23.5 6.8 23 6.5 22.2L4.2 14.2Z" fill="#A697F5" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M6.8 17.6H21.2" stroke="#DDD6FE" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <span>Kibble</span>
+          </button>
+
+          <!-- 4. Chicken (Unmistakable golden roast drumstick + white bone) -->
+          <button type="button" class="dish-btn" data-dish="chicken">
+            <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M17.2 10.6L21.5 6.3" stroke="#FFF9EE" stroke-width="4.2" stroke-linecap="round" />
+              <path d="M17.2 10.6L21.5 6.3" stroke="#57457D" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="21.2" cy="4.8" r="2.1" fill="#FFF9EE" stroke="#57457D" stroke-width="1.5" />
+              <circle cx="23.2" cy="6.8" r="2.1" fill="#FFF9EE" stroke="#57457D" stroke-width="1.5" />
+              <path d="M6.2 21.6C3.5 18.9 4.4 13.4 8.2 9.8C11.9 6.3 16.9 6.4 19.1 8.8C21.4 11.2 21.1 16 17.7 19.4C14.1 23 8.9 24.3 6.2 21.6Z" fill="#F7B359" stroke="#57457D" stroke-width="1.6" />
+              <path d="M9.6 12.6C11.1 11.1 13.1 10.5 14.8 11" stroke="#FFE6B5" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Chicken</span>
+          </button>
+
+          <!-- 5. Steak (Unmistakable ruby T-bone steak cut with cream fat rim & white bone) -->
+          <button type="button" class="dish-btn" data-dish="meat">
+            <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <!-- Outer cream fat rim -->
+              <path d="M4.2 15.8C3.5 10.4 8.2 6.2 14.8 6.4C20.2 6.6 24.5 9.8 24.2 14.6C23.9 19.4 19.2 22.8 12.8 22.4C7.4 22.1 4.7 19.4 4.2 15.8Z" fill="#FFE6D4" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Rich ruby-pink beef center -->
+              <path d="M6.6 15.4C6.2 11.4 9.7 8.4 14.7 8.6C18.8 8.8 21.9 11 21.7 14.5C21.5 17.9 18 20.3 13 20C9 19.8 6.9 17.9 6.6 15.4Z" fill="#E85A7F" />
+              <!-- Classic T-bone / marbling white streak + bone eye -->
+              <circle cx="11.2" cy="13.8" r="2.2" fill="#FFFDF9" stroke="#B83B60" stroke-width="1.1" />
+              <path d="M13.5 14.2C15.8 14.1 18.2 13.2 20 12.2M15.4 14.5C15.9 16.4 15.3 17.9 14.2 19.1" stroke="#FFF3F6" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Tiny green herb garnish -->
+              <path d="M16.5 9.6C18 8.2 20.2 8.2 21 9.8C19.2 10.7 17.5 10.7 16.5 9.6Z" fill="#5CC996" stroke="#3B7A5D" stroke-width="1" />
+            </svg>
+            <span>Steak</span>
+          </button>
+        </div>
+
+        <div class="dock-actions">
+          <button type="button" class="btn-primary" id="feed-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+              <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+            </svg>
+            <span id="feed-button-label">Random Dish</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="open-stamp-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M3 10h18" />
+              <path d="M8 15h4" />
+            </svg>
+            <span>Postcard</span>
+            <span class="stamp-ready-dot" id="stamp-ready-dot" hidden></span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Full-Height Frosted Pastel Sidebar -->
+    <aside class="ledger-rail" aria-label="Global Country Leaderboard">
+      <div class="rail-top">
+        <div class="live-status" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="header-online-count">—</span>
+          <span>live</span>
+        </div>
+
+        <div class="rail-top-right">
+          <div class="viewer-country-pill" id="viewer-country-pill">
+            <span class="country-flag" id="viewer-flag" aria-hidden="true">🇺🇸</span>
+            <span class="viewer-country-name" id="viewer-country-name">US</span>
+            <select id="country-override" class="country-select-overlay" aria-label="Country preview"></select>
+          </div>
+
+          <button type="button" class="icon-toggle" id="sound-toggle" aria-pressed="true" aria-label="Toggle sound" title="Sound">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <path d="M22 9l-6 6" />
+              <path d="M16 9l6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ledger-controls">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="ledger-tab is-active" data-sort="feeds" role="tab" aria-selected="true">
+            Top
+          </button>
+          <button type="button" class="ledger-tab" data-sort="online" role="tab" aria-selected="false">
+            Live
+          </button>
+        </div>
+
+        <div class="country-search-wrap">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="country-search"
+            placeholder="Search…"
+            autocomplete="off"
+            aria-label="Filter countries"
+          />
+        </div>
+      </div>
+
+      <ol class="ledger-list" id="ledger-list"></ol>
+
+      <footer class="rail-credit">
+        <a href="https://rive.app/marketplace/22570-42227-feed-moncu/" target="_blank" rel="noopener noreferrer">Feed Moncu · laaraloop</a>
+        <span>·</span>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Harmonized Pastel Postcard Modal (No QR/URL clutter + Big Centered Blessing + Multi-Social Share) -->
+  <div class="modal-backdrop" id="stamp-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title">Send a Postcard</h2>
+        <button type="button" class="modal-close" id="close-stamp-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="certificate-preview-wrap">
+          <canvas id="certificate-canvas" width="1200" height="675"></canvas>
+
+          <!-- Pure HTML Overlay Controls on Top-Right of Left Photo (NEVER exported in PNG!) -->
+          <div class="photo-overlay-controls">
+            <button
+              type="button"
+              class="photo-overlay-btn"
+              id="upload-photo-btn"
+              title="Use your own photo (stays private on your device)"
+              aria-label="Upload your own photo"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="photo-overlay-btn photo-reset-btn"
+              id="reset-photo-btn"
+              title="Back to Moncu"
+              aria-label="Reset back to Moncu photo"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          </div>
+
+          <input
+            type="file"
+            id="postcard-photo-input"
+            accept="image/*"
+            hidden
+          />
+        </div>
+
+        <div class="modal-customize">
+          <input
+            type="text"
+            id="feeder-name-input"
+            class="pastel-input"
+            maxlength="28"
+            placeholder="Friend’s name (e.g. For Sarah)"
+            autocomplete="off"
+          />
+
+          <textarea
+            id="feeder-note-input"
+            class="note-textarea"
+            maxlength="96"
+            rows="2"
+            placeholder="Write a short blessing…"
+          ></textarea>
+
+          <div class="blessing-presets" id="blessing-presets">
+            <button type="button" class="preset-pill" data-note="I fed a very picky cat for you today — sending good luck your way!">Good luck</button>
+            <button type="button" class="preset-pill" data-note="Take a breather. Moncu approved a dish and wishes you a sweet day!">Sweet day</button>
+            <button type="button" class="preset-pill" data-note="Thinking of you today! Hope your week is warm, cozy, and full of treats.">Warm wish</button>
+          </div>
+        </div>
+
+        <!-- Clean 2-Button Action Row: Download PNG + Hover/Tap Share Popover -->
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" id="download-stamp-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              <path d="M7 11l5 5 5-5" />
+              <path d="M12 4v12" />
+            </svg>
+            <span>Download PNG</span>
+          </button>
+
+          <div class="share-popover-wrap" id="share-popover-wrap">
+            <button type="button" class="btn-share-trigger" id="share-trigger-btn" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+              </svg>
+              <span>Share</span>
+            </button>
+
+            <div class="share-popover" id="share-popover" role="menu">
+              <button type="button" class="share-menu-item social-fb" data-share="facebook" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+                <span>Facebook</span>
+              </button>
+
+              <button type="button" class="share-menu-item social-x" data-share="x" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span>X</span>
+              </button>
+
+              <button type="button" class="share-menu-item social-wa" data-share="whatsapp" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
+                <span>WhatsApp</span>
+              </button>
+
+              <button type="button" class="share-menu-item social-tg" data-share="telegram" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.22-.94-.35-1.31-.98-1.07L2.65 10.65c-.91.36-.9.88-.16 1.1l4.69 1.46 10.89-6.87c.51-.31.98-.14.6.2L9.86 14.5l-.34 4.89c.49 0 .71-.22.98-.49l2.36-2.29 4.9 3.62c.9.5 1.55.24 1.77-.84l2.41-14.73Z"/></svg>
+                <span>Telegram</span>
+              </button>
+
+              <button type="button" class="share-menu-item social-copy" data-share="copy" id="copy-share-btn" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span id="copy-share-label">Copy Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inapp-save-box" id="inapp-save-box" hidden>
+          <p class="inapp-save-note">Long-press image to save to Photos:</p>
+          <img id="inapp-save-img" class="inapp-save-img" alt="Moncu postcard" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2"></script>
+  <script src="./cat-stage.js?v=10" defer></script>
+  <script src="./app.js?v=10" defer></script>
+</body>
+</html>
