@@ -29,3 +29,8 @@ CREATE TABLE IF NOT EXISTS recent_feeds (
 
 CREATE INDEX IF NOT EXISTS idx_recent_feeds_created_at
   ON recent_feeds (created_at DESC);
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

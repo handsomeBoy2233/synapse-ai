@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Feed Moncu — Official Rive State Machine Interactive Stage
+   Feed Mochi — Official Rive State Machine Interactive Stage
    - Matches canvas aspect ratio directly to Rive artboard bounds (zero strips)
    - Full native hover, click & drag inside canvas + 1-tap dish buttons
    - Live high-res canvas snapshot export for Blessing Postcard
@@ -72,12 +72,12 @@
       this.canvas.className = "rive-cat-canvas";
       this.canvas.setAttribute(
         "aria-label",
-        "Feed Moncu interactive pastel table — hover, click, or drag dishes to Moncu"
+        "Feed Mochi interactive pastel table — hover, click, or drag dishes to Mochi"
       );
 
       this.loadingEl = document.createElement("div");
       this.loadingEl.className = "rive-loading-note";
-      this.loadingEl.textContent = "Loading Moncu…";
+      this.loadingEl.textContent = "Loading Mochi…";
 
       this.container.appendChild(this.canvas);
       this.container.appendChild(this.loadingEl);

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Feed Moncu — Harmonized Pastel Interactive App
+   Feed Mochi — Harmonized Pastel Interactive App
    Rive State Machine + Cloudflare Pages/D1 Sync + Pastel Postcard + Monetag Hook
    ========================================================================== */
 
@@ -77,26 +77,26 @@
   };
 
   const COUNTRY_PRESETS = [
-    { code: "US", name: "United States", feeds: 184260, online: 412 },
-    { code: "GB", name: "United Kingdom", feeds: 112490, online: 238 },
-    { code: "CA", name: "Canada", feeds: 79340, online: 146 },
-    { code: "DE", name: "Germany", feeds: 71820, online: 131 },
-    { code: "AU", name: "Australia", feeds: 58910, online: 109 },
-    { code: "JP", name: "Japan", feeds: 54120, online: 94 },
-    { code: "FR", name: "France", feeds: 46380, online: 82 },
-    { code: "NL", name: "Netherlands", feeds: 34950, online: 63 },
-    { code: "BR", name: "Brazil", feeds: 31210, online: 58 },
-    { code: "SE", name: "Sweden", feeds: 24890, online: 41 },
-    { code: "ES", name: "Spain", feeds: 22410, online: 37 },
-    { code: "PL", name: "Poland", feeds: 19620, online: 33 },
-    { code: "IT", name: "Italy", feeds: 18450, online: 29 },
-    { code: "KR", name: "South Korea", feeds: 16240, online: 26 },
-    { code: "SG", name: "Singapore", feeds: 12980, online: 22 },
-    { code: "MX", name: "Mexico", feeds: 11840, online: 19 },
-    { code: "IE", name: "Ireland", feeds: 10430, online: 18 },
-    { code: "NZ", name: "New Zealand", feeds: 9280, online: 15 },
-    { code: "CH", name: "Switzerland", feeds: 8190, online: 14 },
-    { code: "NO", name: "Norway", feeds: 7420, online: 12 },
+    { code: "US", name: "United States", feeds: 14820, online: 24 },
+    { code: "GB", name: "United Kingdom", feeds: 9340, online: 14 },
+    { code: "CA", name: "Canada", feeds: 6710, online: 9 },
+    { code: "DE", name: "Germany", feeds: 5890, online: 9 },
+    { code: "AU", name: "Australia", feeds: 4920, online: 7 },
+    { code: "JP", name: "Japan", feeds: 4360, online: 7 },
+    { code: "FR", name: "France", feeds: 3840, online: 6 },
+    { code: "NL", name: "Netherlands", feeds: 2910, online: 4 },
+    { code: "BR", name: "Brazil", feeds: 2680, online: 5 },
+    { code: "SE", name: "Sweden", feeds: 2150, online: 3 },
+    { code: "ES", name: "Spain", feeds: 1940, online: 3 },
+    { code: "KR", name: "South Korea", feeds: 1720, online: 3 },
+    { code: "IT", name: "Italy", feeds: 1580, online: 3 },
+    { code: "PL", name: "Poland", feeds: 1410, online: 2 },
+    { code: "SG", name: "Singapore", feeds: 1260, online: 2 },
+    { code: "MX", name: "Mexico", feeds: 1120, online: 2 },
+    { code: "TW", name: "Taiwan", feeds: 980, online: 2 },
+    { code: "IE", name: "Ireland", feeds: 840, online: 2 },
+    { code: "NZ", name: "New Zealand", feeds: 760, online: 1 },
+    { code: "NO", name: "Norway", feeds: 690, online: 1 },
   ];
 
   const regionDisplay =
@@ -220,7 +220,7 @@
     searchQuery: "",
     personalFeeds: Number(localStorage.getItem(STORAGE_KEYS.personalFeeds)) || 0,
     feederName: localStorage.getItem(STORAGE_KEYS.feederName) || "",
-    feederNote: localStorage.getItem(STORAGE_KEYS.feederNote) || "",
+    feederNote: (localStorage.getItem(STORAGE_KEYS.feederNote) || "").replace(/\bMoncu\b/g, "Mochi"),
     pendingCount: 0,
     pendingTreat: "fish",
     totalFeeds: 0,
@@ -995,7 +995,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = "#A092C4";
     ctx.font = '600 22px "Fredoka", sans-serif';
-    ctx.fillText("— Moncu", rightRight - 28, H - 62);
+    ctx.fillText("— Mochi", rightRight - 28, H - 62);
 
     ctx.fillStyle = "#F06D9E";
     ctx.font = '700 22px "Fredoka", sans-serif';
@@ -1052,15 +1052,15 @@
     const note = (state.feederNote || "").trim();
 
     const text = note
-      ? `${note} — I just fed Moncu ${formatNumber(treats)} dishes for ${flag} ${country} (#${rank} worldwide)! Come feed him too:`
-      : `I just fed Moncu ${formatNumber(treats)} dishes for ${flag} ${country} (#${rank} worldwide)! See which dish he actually likes:`;
+      ? `${note} — I just fed Mochi ${formatNumber(treats)} dishes for ${flag} ${country} (#${rank} worldwide)! Come feed him too:`
+      : `I just fed Mochi ${formatNumber(treats)} dishes for ${flag} ${country} (#${rank} worldwide)! See which dish he actually likes:`;
 
     const url =
       window.location.protocol.startsWith("http") &&
       !window.location.hostname.includes("localhost") &&
       !window.location.hostname.startsWith("127.")
         ? window.location.origin
-        : "https://feed-moncu.pages.dev";
+        : "https://yymakes.online";
 
     return { text, url };
   }
@@ -1113,7 +1113,7 @@
       // On mobile, offer native OS share sheet (iMessage, Instagram, Messenger, Discord) if available
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Feed Moncu", text, url });
+          await navigator.share({ title: "Feed Mochi", text, url });
           return;
         } catch {
           // Fall through to copy
@@ -1293,7 +1293,7 @@
       syncStampInputsAndRedraw();
       const dataUrl = el.certificateCanvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `feed-moncu-postcard-${state.viewerCountry.toLowerCase()}.png`;
+      link.download = `feed-mochi-postcard-${state.viewerCountry.toLowerCase()}.png`;
       link.href = dataUrl;
       link.click();
 
@@ -1347,7 +1347,7 @@
 
     setInterval(() => {
       if (state.mode === "live" && !document.hidden) fetchServerState();
-    }, 12000);
+    }, 10000);
 
     setInterval(runPreviewPulse, 2600);
   }

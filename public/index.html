@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feed Moncu</title>
+  <title>Feed Mochi</title>
   <meta
     name="description"
-    content="Drag or tap five dishes to feed Moncu live with cat lovers around the world."
+    content="Drag or tap five dishes to feed Mochi live with cat lovers around the world."
   />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Feed Moncu" />
+  <meta property="og:title" content="Feed Mochi" />
   <meta
     property="og:description"
-    content="Drag or tap five dishes to see which one Moncu actually likes."
+    content="Drag or tap five dishes to see which one Mochi actually likes."
   />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Feed Moncu" />
+  <meta name="twitter:title" content="Feed Mochi" />
   <meta
     name="twitter:description"
-    content="Feed Moncu live and send a postcard to a friend."
+    content="Feed Mochi live and send a postcard to a friend."
   />
 
-  <!-- Soft Rounded Storybook Fonts matching Feed Moncu's pastel art -->
+  <!-- Soft Rounded Storybook Fonts matching Feed Mochi's pastel art -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -30,17 +30,17 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body>
   <div class="app-viewport">
     <!-- Left / Main Full-Height Interactive Pastel Dining Stage -->
-    <main class="stage-pane" aria-label="Feed Moncu">
+    <main class="stage-pane" aria-label="Feed Mochi">
       <!-- Minimal Top Bar: Brand + Live Global Count + Your Count -->
       <header class="stage-topbar">
         <div class="brand-chip">
           <span class="brand-dot" aria-hidden="true"></span>
-          <h1 class="brand-name">Feed Moncu</h1>
+          <h1 class="brand-name">Feed Mochi</h1>
         </div>
 
         <div class="counters-cluster">
@@ -75,8 +75,8 @@
 
       <!-- Compact Pastel Bottom Dock: 5 Illustrated Pastel Dishes + Random + Postcard -->
       <div class="stage-dock">
-        <div class="dish-bar" role="group" aria-label="Tap a dish to feed Moncu">
-          <!-- 1. Fish (Matching Moncu's pastel pink fish) -->
+        <div class="dish-bar" role="group" aria-label="Tap a dish to feed Mochi">
+          <!-- 1. Fish (Matching Mochi's pastel pink fish) -->
           <button type="button" class="dish-btn is-active" data-dish="fish">
             <svg class="dish-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path d="M20.2 14L25.2 9.4C25.8 8.9 26.5 9.3 26.5 10.1V17.9C26.5 18.7 25.8 19.1 25.2 18.6L20.2 14Z" fill="#FF8AB3" stroke="#57457D" stroke-width="1.6" stroke-linejoin="round" />
@@ -223,7 +223,7 @@
       <ol class="ledger-list" id="ledger-list"></ol>
 
       <footer class="rail-credit">
-        <a href="https://rive.app/marketplace/22570-42227-feed-moncu/" target="_blank" rel="noopener noreferrer">Feed Moncu · laaraloop</a>
+        <a href="https://rive.app/marketplace/22570-42227-feed-moncu/" target="_blank" rel="noopener noreferrer">Art: Feed Moncu · laaraloop</a>
         <span>·</span>
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
       </footer>
@@ -265,8 +265,8 @@
               type="button"
               class="photo-overlay-btn photo-reset-btn"
               id="reset-photo-btn"
-              title="Back to Moncu"
-              aria-label="Reset back to Moncu photo"
+              title="Back to Mochi"
+              aria-label="Reset back to Mochi photo"
               hidden
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -304,7 +304,7 @@
 
           <div class="blessing-presets" id="blessing-presets">
             <button type="button" class="preset-pill" data-note="I fed a very picky cat for you today — sending good luck your way!">Good luck</button>
-            <button type="button" class="preset-pill" data-note="Take a breather. Moncu approved a dish and wishes you a sweet day!">Sweet day</button>
+            <button type="button" class="preset-pill" data-note="Take a breather. Mochi approved a dish and wishes you a sweet day!">Sweet day</button>
             <button type="button" class="preset-pill" data-note="Thinking of you today! Hope your week is warm, cozy, and full of treats.">Warm wish</button>
           </div>
         </div>
@@ -362,14 +362,14 @@
 
         <div class="inapp-save-box" id="inapp-save-box" hidden>
           <p class="inapp-save-note">Long-press image to save to Photos:</p>
-          <img id="inapp-save-img" class="inapp-save-img" alt="Moncu postcard" />
+          <img id="inapp-save-img" class="inapp-save-img" alt="Mochi postcard" />
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2"></script>
-  <script src="./cat-stage.js?v=10" defer></script>
-  <script src="./app.js?v=10" defer></script>
+  <script src="./cat-stage.js?v=11" defer></script>
+  <script src="./app.js?v=11" defer></script>
 </body>
 </html>
