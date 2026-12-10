@@ -949,7 +949,7 @@
     //    Right side: Charming Miniature Scalloped Paw Postage Stamp
     drawPawStamp(ctx, W - 134, 54);
 
-    // 4. Right Half Center: ONE Clear Visual Anchor — The Blessing Message!
+    // 4. Right Half Center: Clean Pink Title + Big Hero Blessing Message (No Divider Bar)
     const rightLeft = 636;
     const rightRight = W - 58;
     const rightW = rightRight - rightLeft;
@@ -959,34 +959,43 @@
       ? rawNote.replace(/^[“"]+|[”"]+$/g, "")
       : "Thinking of you today! Hope your week is warm, cozy, and full of treats.";
 
+    const titleText = rawName || "A Warm Wish for You";
+    let titleFontSize = 30;
+    ctx.font = `700 ${titleFontSize}px "Fredoka", "Nunito", sans-serif`;
+    while (titleFontSize > 24 && ctx.measureText(titleText).width > rightW - 28) {
+      titleFontSize -= 2;
+      ctx.font = `700 ${titleFontSize}px "Fredoka", "Nunito", sans-serif`;
+    }
+
     const noteFontSize =
-      cleanNote.length <= 36 ? 46 : cleanNote.length <= 68 ? 39 : 34;
+      cleanNote.length <= 36 ? 46 : cleanNote.length <= 68 ? 39 : 35;
     const lineHeight = Math.round(noteFontSize * 1.38);
 
     ctx.font = `600 ${noteFontSize}px "Fredoka", "Nunito", sans-serif`;
     const lines = wrapCanvasText(ctx, cleanNote, rightW - 28).slice(0, 4);
 
-    const hasName = rawName.length > 0;
-    const salutationText = hasName
-      ? `${rawName.replace(/[,:]+$/, "")},`
-      : "";
-    const salutationBlockH = hasName ? 56 : 0;
-    const noteBlockH = lines.length * lineHeight;
-    const totalHeroH = salutationBlockH + noteBlockH;
+    const titleCapH = Math.round(titleFontSize * 0.78);
+    const gapTitleToBody = 32;
+    const bodyCapH = Math.round(noteFontSize * 0.78);
+    const bodyVisualH = Math.max(0, lines.length - 1) * lineHeight + bodyCapH;
+    const totalVisualH = titleCapH + gapTitleToBody + bodyVisualH;
 
-    const heroTop = Math.round((H - totalHeroH) / 2) + 14;
+    // Vertically center cleanly between top pill/stamp (y≈142) and bottom signature (y≈592)
+    const zoneCenterY = 368;
+    const blockTop = Math.round(zoneCenterY - totalVisualH / 2);
+    const titleBaselineY = blockTop + titleCapH;
+    const firstLineY = titleBaselineY + gapTitleToBody + bodyCapH;
 
     ctx.textAlign = "center";
 
-    if (hasName) {
-      ctx.fillStyle = "#F06D9E";
-      ctx.font = '700 32px "Fredoka", sans-serif';
-      ctx.fillText(salutationText, cx, heroTop + 26);
-    }
+    // Refined pink title above the hero blessing
+    ctx.fillStyle = "#F06D9E";
+    ctx.font = `700 ${titleFontSize}px "Fredoka", "Nunito", sans-serif`;
+    ctx.fillText(titleText, cx, titleBaselineY);
 
+    // Big hero blessing message body
     ctx.fillStyle = "#3D315B";
     ctx.font = `600 ${noteFontSize}px "Fredoka", "Nunito", sans-serif`;
-    const firstLineY = heroTop + salutationBlockH + noteFontSize * 0.85;
     lines.forEach((line, idx) => {
       ctx.fillText(line, cx, firstLineY + idx * lineHeight);
     });
@@ -1152,7 +1161,103 @@
     AD_CONFIG.onTrigger(reason);
   }
 
+  function disableMobileZoom() {
+    // Prevent iOS Safari pinch-to-zoom gestures
+    const blockEvent = (e) => {
+      if (e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("gesturestart", blockEvent, { passive: false });
+    document.addEventListener("gesturechange", blockEvent, { passive: false });
+    document.addEventListener("gestureend", blockEvent, { passive: false });
+
+    // Prevent double-click zoom outside text inputs
+    document.addEventListener(
+      "dblclick",
+      (e) => {
+        const target = e.target;
+        if (target instanceof Element && target.closest("input, textarea")) return;
+        if (e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+
+    // Block multi-finger pinch zoom and rapid double-tap zoom without dropping button taps
+    let lastTouchEndTs = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches.length > 1) {
+          if (e.cancelable) e.preventDefault();
+          touchMoved = true;
+          return;
+        }
+        const t = e.touches && e.touches[0];
+        if (t) {
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+          touchMoved = false;
+        }
+      },
+      { passive: false }
+    );
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches.length > 1) {
+          if (e.cancelable) e.preventDefault();
+          touchMoved = true;
+          return;
+        }
+        if (!touchMoved && e.touches && e.touches[0]) {
+          const dx = Math.abs(e.touches[0].clientX - touchStartX);
+          const dy = Math.abs(e.touches[0].clientY - touchStartY);
+          if (dx > 8 || dy > 8) touchMoved = true;
+        }
+      },
+      { passive: false }
+    );
+
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        const now = Date.now();
+        const target = e.target;
+        const isEditable =
+          target instanceof Element &&
+          Boolean(target.closest("input, textarea, select"));
+        const isCanvas =
+          target instanceof Element &&
+          Boolean(target.closest("canvas"));
+
+        if (
+          !touchMoved &&
+          !isEditable &&
+          !isCanvas &&
+          e.changedTouches &&
+          e.changedTouches.length === 1 &&
+          now - lastTouchEndTs <= 350 &&
+          e.cancelable
+        ) {
+          e.preventDefault();
+          const clickable =
+            target instanceof Element ? target.closest("button, a[href]") : null;
+          if (clickable && !clickable.disabled) {
+            clickable.click();
+          }
+        }
+        lastTouchEndTs = now;
+      },
+      { passive: false }
+    );
+  }
+
   function bindEvents() {
+    disableMobileZoom();
     el.dishBtns.forEach((btn) => {
       const dishKey = btn.dataset.dish;
       if (!DISH_LABELS[dishKey]) return;
@@ -1280,11 +1385,25 @@
       });
     }
 
+    const presetTitleSet = new Set(
+      el.blessingPresets
+        .map((p) => (p.dataset.title || "").trim())
+        .filter(Boolean)
+    );
+
     el.blessingPresets.forEach((pill) => {
       pill.addEventListener("click", () => {
+        const title = (pill.dataset.title || "").trim();
         const note = pill.dataset.note || "";
         el.blessingPresets.forEach((p) => p.classList.toggle("is-active", p === pill));
+        if (el.feederNameInput && title) {
+          const currentTitle = el.feederNameInput.value.trim();
+          if (!currentTitle || presetTitleSet.has(currentTitle)) {
+            el.feederNameInput.value = title;
+          }
+        }
         if (el.feederNoteInput) el.feederNoteInput.value = note;
+        pill.blur();
         syncStampInputsAndRedraw();
       });
     });

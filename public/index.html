@@ -2,35 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feed Mochi</title>
+  <!-- Google tag (GTM-WHD57PVG) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WHD57PVG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+  </script>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Feed Mochi — Free Interactive Cat Feeding Game &amp; Global Leaderboard</title>
   <meta
     name="description"
-    content="Drag or tap five dishes to feed Mochi live with cat lovers around the world."
+    content="Meet Mochi, the internet's pickiest cat! Drag or tap 5 dishes to feed Mochi live, push your country to #1 on the global leaderboard, and send a cute postcard."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#C7EAFF" />
+  <link rel="canonical" href="https://yymakes.online/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFEAF2'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='11' fill='%23F06D9E'/%3E%3Ccircle cx='18' cy='25' r='5.5' fill='%23F06D9E'/%3E%3Ccircle cx='27' cy='18' r='5.5' fill='%23F06D9E'/%3E%3Ccircle cx='37' cy='18' r='5.5' fill='%23F06D9E'/%3E%3Ccircle cx='46' cy='25' r='5.5' fill='%23F06D9E'/%3E%3C/svg%3E"
   />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Feed Mochi" />
+  <meta property="og:site_name" content="Feed Mochi" />
+  <meta property="og:url" content="https://yymakes.online/" />
+  <meta property="og:title" content="Feed Mochi — Free Interactive Cat Feeding Game" />
   <meta
     property="og:description"
-    content="Drag or tap five dishes to see which one Mochi actually likes."
+    content="5 dishes, 1 very picky cat! Feed Mochi live, help your country reach #1 worldwide, and share a cute postcard."
   />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Feed Mochi" />
+  <meta name="twitter:site" content="@feedMochi" />
+  <meta name="twitter:title" content="Feed Mochi — Feed the Internet's Pickiest Cat" />
   <meta
     name="twitter:description"
-    content="Feed Mochi live and send a postcard to a friend."
+    content="Drag or tap 5 dishes to see what Mochi actually likes &amp; help your country hit #1 worldwide."
   />
 
-  <!-- Soft Rounded Storybook Fonts matching Feed Mochi's pastel art -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Feed Mochi",
+      "url": "https://yymakes.online/",
+      "description": "Free interactive cat feeding web game with a live global country leaderboard and custom postcard maker.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "isFamilyFriendly": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <!-- Start downloading Rive WASM + .riv animation immediately in parallel on HTTP/HTTPS -->
+  <script>
+    if (window.location.protocol !== "file:") {
+      var wasmPreload = document.createElement("link");
+      wasmPreload.rel = "preload";
+      wasmPreload.as = "fetch";
+      wasmPreload.href = "./vendor/rive-lite.wasm?v=2.58.0";
+      wasmPreload.crossOrigin = "anonymous";
+      wasmPreload.fetchPriority = "high";
+      document.head.appendChild(wasmPreload);
+
+      window.__MOCHI_RIV_PROMISE__ = fetch("./assets/22570-42227-feed-moncu.riv?v=1", {
+        credentials: "same-origin",
+        priority: "high",
+      })
+        .then(function (r) {
+          return r.ok ? r.arrayBuffer() : null;
+        })
+        .catch(function () {
+          return null;
+        });
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css?v=13" />
+
+  <!-- Self-hosted Rive Lite runtime + app scripts loaded in parallel with defer -->
+  <script src="./vendor/rive-lite.min.js?v=2.58.0" defer></script>
+  <script src="./cat-stage.js?v=13" defer></script>
+  <script src="./app.js?v=14" defer></script>
+
+  <!-- Soft Rounded Storybook Fonts loaded asynchronously so they never block first paint or animation -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
-
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 </head>
 <body>
   <div class="app-viewport">
@@ -223,9 +302,7 @@
       <ol class="ledger-list" id="ledger-list"></ol>
 
       <footer class="rail-credit">
-        <a href="https://rive.app/marketplace/22570-42227-feed-moncu/" target="_blank" rel="noopener noreferrer">Art: Feed Moncu · laaraloop</a>
-        <span>·</span>
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        <a href="./privacy.html">Privacy</a>
       </footer>
     </aside>
   </div>
@@ -290,7 +367,7 @@
             id="feeder-name-input"
             class="pastel-input"
             maxlength="28"
-            placeholder="Friend’s name (e.g. For Sarah)"
+            placeholder="Title or friend’s name (e.g. For Sarah)"
             autocomplete="off"
           />
 
@@ -303,9 +380,9 @@
           ></textarea>
 
           <div class="blessing-presets" id="blessing-presets">
-            <button type="button" class="preset-pill" data-note="I fed a very picky cat for you today — sending good luck your way!">Good luck</button>
-            <button type="button" class="preset-pill" data-note="Take a breather. Mochi approved a dish and wishes you a sweet day!">Sweet day</button>
-            <button type="button" class="preset-pill" data-note="Thinking of you today! Hope your week is warm, cozy, and full of treats.">Warm wish</button>
+            <button type="button" class="preset-pill" data-title="Good Luck to You" data-note="I fed a very picky cat for you today — sending good luck your way!">Good luck</button>
+            <button type="button" class="preset-pill" data-title="Have a Sweet Day" data-note="Take a breather. Mochi approved a dish and wishes you a sweet day!">Sweet day</button>
+            <button type="button" class="preset-pill" data-title="A Warm Wish for You" data-note="Thinking of you today! Hope your week is warm, cozy, and full of treats.">Warm wish</button>
           </div>
         </div>
 
@@ -368,8 +445,5 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2"></script>
-  <script src="./cat-stage.js?v=11" defer></script>
-  <script src="./app.js?v=11" defer></script>
 </body>
 </html>

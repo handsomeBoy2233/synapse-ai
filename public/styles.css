@@ -59,6 +59,30 @@ body {
   color: var(--ink);
   background: var(--sky-mid);
   -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+.stage-pane,
+.stage-dock,
+.brand-chip,
+.stat-pill,
+.live-status,
+.viewer-country-pill {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ==========================================================================
@@ -1107,7 +1131,13 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  outline: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.preset-pill:focus-visible {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 3px rgba(240, 109, 158, 0.22);
 }
 
 .preset-pill:hover,
@@ -1335,5 +1365,14 @@ body {
     left: 0;
     right: 0;
     transform-origin: bottom center;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on mobile/touch devices */
+@media (max-width: 920px), (pointer: coarse) {
+  .country-search-wrap input,
+  .pastel-input,
+  .note-textarea {
+    font-size: 16px;
   }
 }

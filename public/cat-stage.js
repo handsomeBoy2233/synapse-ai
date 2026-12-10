@@ -8,8 +8,66 @@
 (() => {
   "use strict";
 
-  const RIV_SRC = "./assets/22570-42227-feed-moncu.riv";
+  const RIV_SRC = "./assets/22570-42227-feed-moncu.riv?v=1";
+  const LOCAL_RIV_SCRIPT = "./assets/feed-moncu.local.js";
+  const LOCAL_WASM_URL = "./vendor/rive-lite.wasm?v=2.58.0";
+  const LOCAL_WASM_FALLBACK_URL = "./vendor/rive-lite-fallback.wasm?v=2.58.0";
+  const CDN_WASM_URL =
+    "https://cdn.jsdelivr.net/npm/@rive-app/canvas-lite@2.58.0/rive.wasm";
+  const CDN_WASM_FALLBACK_URL =
+    "https://cdn.jsdelivr.net/npm/@rive-app/canvas-lite@2.58.0/rive_fallback.wasm";
   const STATE_MACHINE_NAME = "State Machine 1";
+  const IS_FILE_PROTOCOL = window.location.protocol === "file:";
+
+  // Configure self-hosted WASM on HTTP/HTTPS (or CORS-enabled CDN WASM when double-clicked via file://)
+  // and kick off WASM compilation immediately.
+  if (window.rive && window.rive.RuntimeLoader) {
+    const loader = window.rive.RuntimeLoader;
+    if (typeof loader.setWasmUrl === "function") {
+      loader.setWasmUrl(IS_FILE_PROTOCOL ? CDN_WASM_URL : LOCAL_WASM_URL);
+    }
+    if (typeof loader.setWasmFallbackUrl === "function") {
+      loader.setWasmFallbackUrl(
+        IS_FILE_PROTOCOL ? CDN_WASM_FALLBACK_URL : LOCAL_WASM_FALLBACK_URL
+      );
+    }
+    if (typeof loader.awaitInstance === "function") {
+      loader.awaitInstance().catch(() => {});
+    }
+  }
+
+  function decodeBase64ToArrayBuffer(b64) {
+    const bin = window.atob(b64);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i += 1) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes.buffer;
+  }
+
+  function loadLocalFileRivBuffer() {
+    if (typeof window.__MOCHI_RIV_BASE64__ === "string" && window.__MOCHI_RIV_BASE64__.length > 0) {
+      return Promise.resolve(decodeBase64ToArrayBuffer(window.__MOCHI_RIV_BASE64__));
+    }
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = LOCAL_RIV_SCRIPT;
+      script.onload = () => {
+        if (typeof window.__MOCHI_RIV_BASE64__ === "string" && window.__MOCHI_RIV_BASE64__.length > 0) {
+          try {
+            resolve(decodeBase64ToArrayBuffer(window.__MOCHI_RIV_BASE64__));
+            return;
+          } catch {
+            // Fall through
+          }
+        }
+        resolve(null);
+      };
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
 
   const DISH_INPUTS = {
     fish: {
@@ -83,7 +141,7 @@
       this.container.appendChild(this.loadingEl);
     }
 
-    initRive() {
+    async initRive() {
       if (typeof window.rive === "undefined" || !window.rive.Rive) {
         this.loadingEl.textContent = "Unable to load animation.";
         if (typeof this.hooks.onError === "function") {
@@ -104,8 +162,18 @@
         ? new window.rive.Layout({ fit: fitMode, alignment: alignMode })
         : undefined;
 
-      this.riveInstance = new window.rive.Rive({
-        src: RIV_SRC,
+      let preloadedBuffer = null;
+      if (IS_FILE_PROTOCOL) {
+        preloadedBuffer = await loadLocalFileRivBuffer();
+      } else if (window.__MOCHI_RIV_PROMISE__) {
+        try {
+          preloadedBuffer = await window.__MOCHI_RIV_PROMISE__;
+        } catch {
+          preloadedBuffer = null;
+        }
+      }
+
+      const riveOptions = {
         canvas: this.canvas,
         autoplay: true,
         stateMachines: STATE_MACHINE_NAME,
@@ -128,7 +196,9 @@
           }
         },
         onLoadError: (err) => {
-          this.loadingEl.textContent = "Failed to load animation.";
+          this.loadingEl.textContent = IS_FILE_PROTOCOL
+            ? "Local preview needs internet or a local HTTP server."
+            : "Failed to load animation.";
           if (typeof this.hooks.onError === "function") {
             this.hooks.onError(err);
           }
@@ -136,7 +206,15 @@
         onStateChange: (event) => {
           this.handleStateChange(event);
         },
-      });
+      };
+
+      if (preloadedBuffer && preloadedBuffer.byteLength > 0) {
+        riveOptions.buffer = preloadedBuffer;
+      } else {
+        riveOptions.src = RIV_SRC;
+      }
+
+      this.riveInstance = new window.rive.Rive(riveOptions);
     }
 
     syncArtboardAspect() {
@@ -157,7 +235,8 @@
     resize() {
       if (!this.riveInstance) return;
       try {
-        this.riveInstance.resizeDrawingSurfaceToCanvas();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.riveInstance.resizeDrawingSurfaceToCanvas(dpr);
       } catch {
         // Ignore transient resize errors
       }
